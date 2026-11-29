@@ -11,7 +11,7 @@
 (function () {
   "use strict";
 
-  const VERSION = "1.0.1";
+  const VERSION = "1.0.2";
   const DOMAIN = "nextcloud_cookbook";
 
   const STRINGS = {
