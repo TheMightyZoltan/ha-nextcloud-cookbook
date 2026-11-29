@@ -17,9 +17,14 @@ natively, so it works on wall tablets far too old for the real frontend.
 
 ## Install
 
-Copy `custom_components/nextcloud_cookbook` into your Home Assistant
-`config/custom_components/` (or add this repository to HACS as a custom
-integration repository) and restart Home Assistant.
+**HACS:** add `https://github.com/TheMightyZoltan/ha-nextcloud-cookbook` as a
+custom repository (type *Integration*), install **Nextcloud Cookbook**, and
+restart Home Assistant.
+
+**Manually:** copy `custom_components/nextcloud_cookbook` into your Home
+Assistant `config/custom_components/` and restart.
+
+Needs Home Assistant 2025.2 or newer (the integration's own icon shows from 2026.3).
 
 Then **Settings → Devices & services → Add integration → Nextcloud Cookbook**:
 

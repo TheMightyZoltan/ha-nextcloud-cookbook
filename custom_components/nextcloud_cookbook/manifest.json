@@ -1,7 +1,7 @@
 {
   "domain": "nextcloud_cookbook",
   "name": "Nextcloud Cookbook",
-  "codeowners": [],
+  "codeowners": ["@TheMightyZoltan"],
   "config_flow": true,
   "dependencies": ["http", "frontend"],
   "documentation": "https://github.com/TheMightyZoltan/ha-nextcloud-cookbook#readme",
