@@ -62,7 +62,12 @@ class CookbookConfigFlow(ConfigFlow, domain=DOMAIN):
                     data=user_input,
                 )
         return self.async_show_form(
-            step_id="user", data_schema=_schema(user_input or {}), errors=errors
+            step_id="user",
+            data_schema=_schema(user_input or {}),
+            errors=errors,
+            description_placeholders={
+                "example_url": "http://192.168.1.10 / https://cloud.example.com"
+            },
         )
 
     async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
