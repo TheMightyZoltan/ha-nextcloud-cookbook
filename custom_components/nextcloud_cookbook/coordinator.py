@@ -15,7 +15,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import CookbookApi, CookbookAuthError, CookbookError
-from .const import DEFAULT_SCAN_INTERVAL, DOMAIN, IMAGE_URL
+from .const import CONF_IMAGE_TOKEN, DEFAULT_SCAN_INTERVAL, DOMAIN, IMAGE_URL
 from .model import detail, fold, summary
 
 _LOGGER = logging.getLogger(__name__)
@@ -46,8 +46,9 @@ class CookbookCoordinator(DataUpdateCoordinator[CookbookData]):
         self.api = api
         # Handed out inside image URLs so a plain <img> can load them without an
         # Authorization header. Only signed-in users ever see it (through the
-        # services or entity attributes). New on every restart.
-        self.image_token = secrets.token_urlsafe(24)
+        # services or entity attributes). Stored in the entry so it survives
+        # restarts and browsers keep their cached photos.
+        self.image_token = entry.data.get(CONF_IMAGE_TOKEN) or secrets.token_urlsafe(24)
         self._detail_cache: dict[str, tuple[Any, dict]] = {}
 
     # ------------------------------------------------------------------ list
@@ -124,8 +125,12 @@ class CookbookCoordinator(DataUpdateCoordinator[CookbookData]):
             items = items[offset:]
         if limit:
             items = items[:limit]
+        today = self.recipe_of_the_day()
         return {
             "total": total,
+            "recipe_of_the_day": (
+                {k: v for k, v in today.items() if not k.startswith("_")} if today else None
+            ),
             "offset": offset,
             "recipes": [{k: v for k, v in r.items() if not k.startswith("_")} for r in items],
             "categories": self.data.categories if self.data else [],

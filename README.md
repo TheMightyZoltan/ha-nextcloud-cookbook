@@ -47,9 +47,21 @@ language: hu            # optional; defaults to Home Assistant's language (en, h
 config_entry_id: ...    # optional, only if you set up more than one cookbook
 ```
 
-Search (accents ignored), category chips with counts, a photo grid, and a
-recipe view with times, servings, ingredients you can tick off and numbered
-steps you can mark done. Works well in a `panel` view.
+Search (accents ignored), category chips with counts, the recipe of the day,
+a "surprise me" button and a photo grid. The recipe view has times, ingredients
+you can tick off, numbered steps you can mark done, and − / + buttons that
+scale the ingredient amounts to more or fewer servings. Ticks and servings are
+remembered per recipe until the end of the day.
+
+**Cooking mode** shows one step at a time in large text, with big previous and
+next buttons (or swipe, or the arrow keys) and the ingredient list one tap
+away. Moving on marks the step done.
+
+The browser's Back button closes cooking mode, then the recipe, and returns to
+the same place in the list. While a recipe is open the screen is kept on, where
+the browser allows it (HTTPS only).
+
+Works well in a `panel` view.
 
 ## Entities
 
@@ -67,7 +79,7 @@ Both return data (call them with a response variable in scripts).
 
 **`nextcloud_cookbook.search`** — `query`, `category` (`*` = uncategorised),
 `keyword`, `limit` (0 = all), `offset`. Returns
-`{total, offset, recipes: [{id, name, category, keywords, date_modified, thumb}], categories: [{name, count}]}`.
+`{total, offset, recipes: [{id, name, category, keywords, date_modified, thumb}], categories: [{name, count}], recipe_of_the_day}`.
 
 **`nextcloud_cookbook.get_recipe`** — `recipe_id`, optional `image_width`.
 Returns `{id, name, description, category, keywords, yield, prep_minutes,
@@ -78,7 +90,9 @@ web_url, image, thumb}`. Instruction lines starting with `## ` are section headi
 
 `/api/nextcloud_cookbook/image/<entry_id>/<recipe_id>?size=thumb|full&w=<px>`
 accepts either a normal authenticated request or the `token` included in the
-URLs the actions return. The token is regenerated on every restart. Resized
+URLs the actions return. The token is stored with the integration's settings,
+so browsers keep their cached photos across restarts; remove and re-add the
+integration to get a new one. Resized
 photos are cached in memory (up to 48 MB).
 
 ## Licence

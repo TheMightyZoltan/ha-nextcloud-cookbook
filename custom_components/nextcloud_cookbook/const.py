@@ -4,6 +4,7 @@ from datetime import timedelta
 
 DOMAIN = "nextcloud_cookbook"
 
+CONF_IMAGE_TOKEN = "image_token"
 CONF_VERIFY_SSL = "verify_ssl"
 
 DEFAULT_SCAN_INTERVAL = timedelta(minutes=15)

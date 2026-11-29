@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import secrets
 from pathlib import Path
 
 import voluptuous as vol
@@ -35,6 +36,7 @@ from .const import (
     ATTR_RECIPE_ID,
     CARD_FILENAME,
     CARD_URL_BASE,
+    CONF_IMAGE_TOKEN,
     CONF_VERIFY_SSL,
     DOMAIN,
     SERVICE_GET_RECIPE,
@@ -128,6 +130,11 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: CookbookConfigEntry) -> bool:
+    if not entry.data.get(CONF_IMAGE_TOKEN):
+        # Kept across restarts so browsers can keep their cached photos.
+        hass.config_entries.async_update_entry(
+            entry, data={**entry.data, CONF_IMAGE_TOKEN: secrets.token_urlsafe(24)}
+        )
     api = CookbookApi(
         async_get_clientsession(hass, verify_ssl=entry.data.get(CONF_VERIFY_SSL, True)),
         entry.data[CONF_URL],
