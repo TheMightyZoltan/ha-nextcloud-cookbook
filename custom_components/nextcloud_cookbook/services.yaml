@@ -1,0 +1,49 @@
+search:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: nextcloud_cookbook
+    query:
+      example: "tojás"
+      selector:
+        text:
+    category:
+      example: "Leves"
+      selector:
+        text:
+    keyword:
+      selector:
+        text:
+    limit:
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 5000
+          mode: box
+    offset:
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 100000
+          mode: box
+
+get_recipe:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: nextcloud_cookbook
+    recipe_id:
+      required: true
+      example: "12345"
+      selector:
+        text:
+    image_width:
+      selector:
+        number:
+          min: 64
+          max: 1600
+          mode: box

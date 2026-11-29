@@ -1,0 +1,12 @@
+{
+  "domain": "nextcloud_cookbook",
+  "name": "Nextcloud Cookbook",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["http", "frontend"],
+  "documentation": "https://github.com/TheMightyZoltan/ha-nextcloud-cookbook#readme",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/TheMightyZoltan/ha-nextcloud-cookbook/issues",
+  "requirements": [],
+  "version": "1.0.1"
+}

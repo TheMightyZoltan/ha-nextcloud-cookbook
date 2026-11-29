@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nextcloud Cookbook",
+        "description": "Create an app password in Nextcloud (Personal settings → Security → Devices & sessions) and enter it here. Your normal password works too, but an app password can be revoked on its own.",
+        "data": {
+          "url": "Nextcloud address",
+          "username": "User name",
+          "password": "App password",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "url": "For example http://192.168.1.244 or https://cloud.example.com"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nextcloud refused the login",
+        "description": "Enter a new app password for {username}.",
+        "data": {
+          "password": "App password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nextcloud rejected the user name or password.",
+      "cannot_connect": "Could not reach the Cookbook app at that address. Is the Cookbook app installed for this user?"
+    },
+    "abort": {
+      "already_configured": "This cookbook is already set up.",
+      "reauth_successful": "The new password works."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "recipes": {
+        "name": "Recipes"
+      },
+      "recipe_of_the_day": {
+        "name": "Recipe of the day"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Reload recipes"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "No Nextcloud Cookbook is set up and loaded."
+    }
+  },
+  "services": {
+    "search": {
+      "name": "Search recipes",
+      "description": "Lists recipes, optionally filtered. Returns the matches and all categories.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Cookbook",
+          "description": "Which cookbook, if you have more than one."
+        },
+        "query": {
+          "name": "Search",
+          "description": "Words to look for in the name, category and keywords. Accents are ignored. Leave empty for all recipes."
+        },
+        "category": {
+          "name": "Category",
+          "description": "Only recipes in this category. * means uncategorised."
+        },
+        "keyword": {
+          "name": "Keyword",
+          "description": "Only recipes with this keyword."
+        },
+        "limit": {
+          "name": "Limit",
+          "description": "At most this many recipes; 0 for all."
+        },
+        "offset": {
+          "name": "Offset",
+          "description": "Skip this many recipes, for paging."
+        }
+      }
+    },
+    "get_recipe": {
+      "name": "Get recipe",
+      "description": "Returns one recipe with ingredients, steps, times and photo.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Cookbook",
+          "description": "Which cookbook, if you have more than one."
+        },
+        "recipe_id": {
+          "name": "Recipe ID",
+          "description": "The id from a search result."
+        },
+        "image_width": {
+          "name": "Photo width",
+          "description": "Shrink the photo to this many pixels wide. Defaults to 1024."
+        }
+      }
+    }
+  }
+}

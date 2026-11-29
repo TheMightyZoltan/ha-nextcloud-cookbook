@@ -1,0 +1,104 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nextcloud Cookbook",
+        "description": "Hozz létre egy alkalmazásjelszót a Nextcloudban (Személyes beállítások → Biztonság → Eszközök és munkamenetek), és add meg itt. A rendes jelszó is működik, de az alkalmazásjelszót külön vissza lehet vonni.",
+        "data": {
+          "url": "Nextcloud címe",
+          "username": "Felhasználónév",
+          "password": "Alkalmazásjelszó",
+          "verify_ssl": "SSL tanúsítvány ellenőrzése"
+        },
+        "data_description": {
+          "url": "Például http://192.168.1.244 vagy https://felho.example.com"
+        }
+      },
+      "reauth_confirm": {
+        "title": "A Nextcloud elutasította a belépést",
+        "description": "Adj meg új alkalmazásjelszót ehhez: {username}.",
+        "data": {
+          "password": "Alkalmazásjelszó"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "A Nextcloud nem fogadta el a felhasználónevet vagy a jelszót.",
+      "cannot_connect": "Ezen a címen nem érhető el a Cookbook alkalmazás. Telepítve van ennek a felhasználónak?"
+    },
+    "abort": {
+      "already_configured": "Ez a receptkönyv már be van állítva.",
+      "reauth_successful": "Az új jelszó működik."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "recipes": {
+        "name": "Receptek"
+      },
+      "recipe_of_the_day": {
+        "name": "A nap receptje"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Receptek újratöltése"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Nincs betöltött Nextcloud Cookbook."
+    }
+  },
+  "services": {
+    "search": {
+      "name": "Search recipes",
+      "description": "Lists recipes, optionally filtered. Returns the matches and all categories.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Cookbook",
+          "description": "Which cookbook, if you have more than one."
+        },
+        "query": {
+          "name": "Search",
+          "description": "Words to look for in the name, category and keywords. Accents are ignored. Leave empty for all recipes."
+        },
+        "category": {
+          "name": "Category",
+          "description": "Only recipes in this category. * means uncategorised."
+        },
+        "keyword": {
+          "name": "Keyword",
+          "description": "Only recipes with this keyword."
+        },
+        "limit": {
+          "name": "Limit",
+          "description": "At most this many recipes; 0 for all."
+        },
+        "offset": {
+          "name": "Offset",
+          "description": "Skip this many recipes, for paging."
+        }
+      }
+    },
+    "get_recipe": {
+      "name": "Get recipe",
+      "description": "Returns one recipe with ingredients, steps, times and photo.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Cookbook",
+          "description": "Which cookbook, if you have more than one."
+        },
+        "recipe_id": {
+          "name": "Recipe ID",
+          "description": "The id from a search result."
+        },
+        "image_width": {
+          "name": "Photo width",
+          "description": "Shrink the photo to this many pixels wide. Defaults to 1024."
+        }
+      }
+    }
+  }
+}
